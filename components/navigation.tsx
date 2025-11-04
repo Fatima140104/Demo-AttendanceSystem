@@ -22,7 +22,7 @@ export function Navigation() {
       <div className='max-w-8xl mx-auto px-5 py-4'>
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <h1 className='text-xl font-bold'>Hệ thống Chấm công</h1>
+            <h1 className='text-xl font-bold'>Hệ thống chấm công</h1>
           </div>
 
           <div className='hidden md:flex items-center gap-4'>

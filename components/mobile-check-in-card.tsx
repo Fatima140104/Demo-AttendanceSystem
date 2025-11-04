@@ -82,7 +82,7 @@ export function MobileCheckInCard() {
             day: 'numeric',
           })}
         </div>
-        <div className='mt-2 flex items-start justify-center gap-2 text-xs text-blue-800'>
+        <div className='mt-2 flex items-center justify-center gap-2 text-xs text-blue-800'>
           <MapPin className='w-4 h-4 mt-0.5' />
           {geoError ? (
             <button onClick={refresh} className='underline'>
@@ -91,7 +91,10 @@ export function MobileCheckInCard() {
           ) : geoLoading ? (
             <span>Đang xác định vị trí…</span>
           ) : address ? (
-            <span className='text-center max-w-[22ch] truncate' title={address}>
+            <span
+              className='text-center max-w-[22ch] overflow-y-auto'
+              title={address}
+            >
               {address}
             </span>
           ) : coords ? (

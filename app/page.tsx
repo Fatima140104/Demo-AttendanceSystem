@@ -17,6 +17,7 @@ import { mockEmployees } from '@/data/mock-data';
 import { Navigation } from '@/components/navigation';
 import { useRestoreLogin } from '@/hooks/use-restore-login';
 import ColorBends from '@/components/ui/color-bends';
+import SplitText from '@/components/ui/split-text';
 
 export default function Home() {
   const router = useRouter();
@@ -58,9 +59,20 @@ export default function Home() {
           <div className='max-w-7xl mx-auto px-4 py-8'>
             {currentUser && (
               <div className='text-center py-12'>
-                <h2 className='text-2xl font-bold mb-4'>
-                  Chào mừng, {currentUser.name}!
-                </h2>
+                <SplitText
+                  text={`Chào mừng, ${currentUser.name}!`}
+                  className='text-2xl font-semibold text-center'
+                  delay={10}
+                  duration={0.2}
+                  ease='power3.out'
+                  splitType='chars'
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin='-100px'
+                  textAlign='center'
+                  // onLetterAnimationComplete={handleAnimationComplete}
+                />
                 <p className='text-muted-foreground mb-8'>
                   Đang chuyển hướng đến bảng điều khiển...
                 </p>
@@ -91,7 +103,7 @@ export default function Home() {
           {!selectedRole ? (
             <Card>
               <CardHeader className='text-center'>
-                <CardTitle>Hệ thống Chấm công</CardTitle>
+                <CardTitle>Hệ thống chấm công</CardTitle>
                 <CardDescription>Chọn vai trò để tiếp tục</CardDescription>
               </CardHeader>
               <CardContent className='space-y-4'>
@@ -119,7 +131,7 @@ export default function Home() {
                 <CardDescription>Chọn tài khoản để đăng nhập</CardDescription>
               </CardHeader>
               <CardContent className='space-y-4'>
-                <div className='space-y-2 max-h-96 overflow-y-auto'>
+                <div className='space-y-2 max-h-110 overflow-y-auto'>
                   {mockEmployees.map((employee) => (
                     <button
                       key={employee.id}
